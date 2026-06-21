@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>캠맛집 | 우리 학교 숨은 맛집 찾기</title>
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Main View (식당 목록) -->
+    <section id="main-view" class="view active">
+      <header class="main-header">
+        <div class="logo-area">
+          <span class="logo-emoji">🍳</span>
+          <h1 class="logo-text">캠맛집</h1>
+        </div>
+        <p class="sub-text">대학생들이 직접 검증한 리얼 캠퍼스 맛집 가이드</p>
+      </header>
+
+      <main class="main-content">
+        <!-- Search and Filters Section -->
+        <div class="search-filter-container">
+          <div class="search-bar-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="식당 이름을 검색해보세요..." autocomplete="off">
+          </div>
+
+          <div class="category-filters" id="category-filters">
+            <button class="filter-btn active" data-category="전체">전체</button>
+            <button class="filter-btn" data-category="한식">🍲 한식</button>
+            <button class="filter-btn" data-category="중식">🥢 중식</button>
+            <button class="filter-btn" data-category="양식">🍕 양식</button>
+            <button class="filter-btn" data-category="분식">🍢 분식</button>
+            <button class="filter-btn" data-category="카페">☕ 카페</button>
+          </div>
+        </div>
+
+        <!-- Restaurant Grid -->
+        <div id="restaurant-grid" class="restaurant-grid">
+          <!-- Dynamically populated card items -->
+        </div>
+
+        <!-- Empty state placeholder -->
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-emoji">🕵️‍♂️</div>
+          <p class="empty-text">검색 결과가 없습니다.</p>
+        </div>
+      </main>
+
+      <!-- Floating Action Button for Restaurant Registration -->
+      <button id="floating-register-btn" class="fab-btn" title="식당 등록하기">
+        <span class="fab-icon">+</span>
+        <span class="fab-label">맛집 등록</span>
+      </button>
+    </section>
+
+    <!-- Detail View (식당 상세 페이지) -->
+    <section id="detail-view" class="view hidden">
+      <header class="detail-header">
+        <button id="detail-back-btn" class="back-btn">
+          <span class="back-arrow">←</span> 맛집 목록
+        </button>
+      </header>
+
+      <main class="detail-content">
+        <div class="detail-layout">
+          <!-- Left side: Restaurant info & menu -->
+          <div class="detail-left">
+            <div class="restaurant-info-card" id="detail-info-card">
+              <!-- Dynamically populated basic info -->
+            </div>
+
+            <div class="menu-section">
+              <h2 class="section-title">대표 메뉴</h2>
+              <div class="menu-list" id="detail-menu-list">
+                <!-- Dynamically populated menus -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Reviews -->
+          <div class="detail-right">
+            <div class="review-summary-card">
+              <h2 class="section-title">맛집 리뷰</h2>
+              <div class="rating-badge-container">
+                <span class="average-rating-num" id="detail-average-rating">0.0</span>
+                <div class="star-rating-display" id="detail-stars-display">
+                  <!-- Dynamically populated stars -->
+                </div>
+                <span class="review-count-text" id="detail-review-count">리뷰 0개</span>
+              </div>
+            </div>
+
+            <!-- Review writing form -->
+            <div class="review-form-card">
+              <h3 class="form-title">💬 생생한 한 줄 평 남기기</h3>
+              <form id="review-form" onsubmit="event.preventDefault();">
+                <div class="form-group inline">
+                  <div class="input-wrapper">
+                    <label for="review-nickname">닉네임</label>
+                    <input type="text" id="review-nickname" placeholder="닉네임을 적어주세요">
+                  </div>
+                  
+                  <div class="input-wrapper">
+                    <label>별점 선택</label>
+                    <div class="star-rating-selector" id="star-selector">
+                      <span class="star-select" data-value="1">★</span>
+                      <span class="star-select" data-value="2">★</span>
+                      <span class="star-select" data-value="3">★</span>
+                      <span class="star-select" data-value="4">★</span>
+                      <span class="star-select" data-value="5">★</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="review-content">리뷰 내용</label>
+                  <textarea id="review-content" rows="3" placeholder="식당의 분위기, 맛, 양 등에 대해 솔직하게 적어주세요!"></textarea>
+                </div>
+
+                <button type="submit" id="submit-review-btn" class="primary-btn block-btn">리뷰 등록하기</button>
+              </form>
+            </div>
+
+            <!-- Review list -->
+            <div class="reviews-list-container">
+              <div class="review-list-header">
+                <h3>방문객 후기</h3>
+              </div>
+              <div id="review-list" class="review-list">
+                <!-- Dynamically populated reviews -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- Register View (식당 등록 페이지) -->
+    <section id="register-view" class="view hidden">
+      <header class="register-header">
+        <button id="register-back-btn" class="back-btn">
+          <span class="back-arrow">←</span> 메인으로 돌아가기
+        </button>
+      </header>
+
+      <main class="register-content">
+        <div class="register-form-card">
+          <div class="register-form-header">
+            <span class="header-icon">🎒</span>
+            <h2>새로운 캠퍼스 맛집 등록</h2>
+            <p>우리 학교 친구들에게 공유하고 싶은 숨은 맛집을 알려주세요!</p>
+          </div>
+
+          <form id="restaurant-register-form" onsubmit="event.preventDefault();">
+            <div class="form-group">
+              <label for="restaurant-name">식당 이름 <span class="required">*</span></label>
+              <input type="text" id="restaurant-name" placeholder="예: 미소식당" required>
+            </div>
+
+            <div class="form-group">
+              <label>음식 종류 <span class="required">*</span></label>
+              <div class="category-selector-grid" id="register-category-selector">
+                <button type="button" class="category-select-btn" data-category="한식">🍲 한식</button>
+                <button type="button" class="category-select-btn" data-category="중식">🥢 중식</button>
+                <button type="button" class="category-select-btn" data-category="양식">🍕 양식</button>
+                <button type="button" class="category-select-btn" data-category="분식">🍢 분식</button>
+                <button type="button" class="category-select-btn" data-category="카페">☕ 카페</button>
+              </div>
+            </div>
+
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="restaurant-address">위치 / 주소</label>
+                <input type="text" id="restaurant-address" placeholder="예: 정후 앞 지하, 북문 사거리 등">
+              </div>
+
+              <div class="form-group">
+                <label for="restaurant-hours">영업시간</label>
+                <input type="text" id="restaurant-hours" placeholder="예: 11:00 ~ 21:00 (일요일 휴무)">
+              </div>
+            </div>
+
+            <div class="form-group menu-input-group">
+              <label>대표 메뉴 및 가격 정보</label>
+              <div class="menu-price-inputs">
+                <input type="text" id="restaurant-menu-name" placeholder="대표 메뉴명 (예: 제육볶음)">
+                <div class="price-input-wrapper">
+                  <input type="number" id="restaurant-menu-price" placeholder="가격 (예: 8000)" min="0">
+                  <span class="price-won">원</span>
+                </div>
+              </div>
+              <p class="form-helper-text">대표 메뉴 한 개와 가격을 적어주시면 카드에 우선 표시됩니다.</p>
+            </div>
+
+            <button type="submit" id="submit-register-btn" class="primary-btn submit-btn">🚀 맛집으로 등록 완료!</button>
+          </form>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- App logic link -->
+  <script src="app.js"></script>
+</body>
+</html>
